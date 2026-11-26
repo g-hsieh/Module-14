@@ -1,35 +1,31 @@
 # Define the object
 class Student:
 
-    def __init__(self, first, last, code, rate):
+    def __init__(self, first, last, code, credits):
         self.first = first
         self.last = last
         self.code = code
-        self.rate = rate
+        self.credits = credits
 
-    def tuition(self, credits):
-        return credits * self.rate
+    def tuition(self):
+        if self.code == 'I':      # In-district
+            rate = 250
+        elif self.code == 'O':    # Out-of-district
+            rate = 500
+        else:
+            print("District code is not found.")
+            return 0
 
-# Main Program - execution begins here
+        return self.credits * rate
 
-# Instantiate the object
-Student1 = Student('Grace', 'Hsieh', 'I', 6.00)
-Student2 = Student('Amanda', 'Edstrom', 'O', 3.00)
+# Instantiate objects
+Student1 = Student('Grace', 'Hsieh', 'I', 6)
+Student2 = Student('Amanda', 'Edstrom', 'O', 6)
+Student3 = Student('Anthony', 'Barcenas', 'B', 3)
 
-# Use the object
+# Display tuition owed
 print()
-print(f"First Name: {Student1.first}")
-print(f"Last Name: {Student1.last}")
-print(f"Code: {Student1.code}")
-print(f"Rate: ${Student1.rate:.2f}")
-print(f"Tuition in district ($250 per credit hour): ${Student1.tuition(250):,.2f}")
-print(f"Tuition out of district ($500 per credit hour): ${Student1.tuition(500):,.2f}")
-
-# Use the second object
+print(f"{Student1.first} {Student1.last} owes ${Student1.tuition():,.2f}")
+print(f"{Student2.first} {Student2.last} owes ${Student2.tuition():,.2f}")
 print()
-print(f"First Name: {Student2.first}")
-print(f"Last Name: {Student2.last}")
-print(f"Code: {Student2.code}")
-print(f"Rate: ${Student2.rate:.2f}")
-print(f"Tuition in district ($250 per credit hour): ${Student2.tuition(250):,.2f}")
-print(f"Tuition out of district ($500 per credit hour): ${Student2.tuition(500):,.2f}")
+print(f"{Student3.first} {Student3.last} owes ${Student3.tuition():,.2f}")
