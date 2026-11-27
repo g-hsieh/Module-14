@@ -8,13 +8,16 @@ class Student:
         self.credits = credits
 
     def tuition(self):
-        if self.code == 'I':      # In-district
-            rate = 250
-        elif self.code == 'O':    # Out-of-district
+        rates = {
+            'I': 250,  # In-district
+            'O': 500   # Out-of-district
+        }
+
+        if self.code not in rates:
+            print("District code not found. Applying out-of-district rate.")
             rate = 500
         else:
-            print("District code is not found.")
-            return 0
+            rate = rates[self.code]
 
         return self.credits * rate
 

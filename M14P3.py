@@ -16,9 +16,11 @@ class Student:
         }
         rate = rates.get(self.code)
 
-        if rate is None:
-            print("District code is not found.")
-            return 0
+        if self.code not in rates:
+            print("District code not found. Applying out-of-district rate.")
+            rate = 500
+        else:
+            rate = rates[self.code]
 
         return self.credits * rate
 
@@ -27,6 +29,7 @@ Student1 = Student('Grace', 'Hsieh', 'G', 6)
 Student2 = Student('Amanda', 'Edstrom', 'X', 9)
 Student3 = Student('Anthony', 'Barcenas', 'I', 3)
 Student4 = Student('David', 'Browere', 'O', 3)
+Student5 = Student('Kimberly', 'Cassaro', 'Y', 8)
 
 # Display tuition owed
 print()
@@ -38,3 +41,4 @@ print(f"{Student3.first} {Student3.last} owes ${Student3.tuition():,.2f}")
 print()
 print(f"{Student4.first} {Student4.last} owes ${Student4.tuition():,.2f}")
 print()
+print(f"{Student5.first} {Student5.last} owes ${Student5.tuition():,.2f}")
